@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_xml_forge.WorkspaceLayout">
+        <div class="d-flex w-100 h-100 bg-white" style="min-height: 85vh;">
+            <div class="col-4 p-4 border-end bg-light">
+                <h4 class="text-primary"><i class="fa fa-gavel me-2"/>Odoo XML Forge</h4>
+                <p class="text-muted small">Shape layouts and generate views on-the-fly.</p>
+                <hr/>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Field Technical ID (name)</label>
+                    <input type="text" class="form-control" t-model="state.newFieldName" placeholder="e.g. x_custom_status"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">UI Display Label (string)</label>
+                    <input type="text" class="form-control" t-model="state.newFieldString" placeholder="e.g. Custom Status"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">UI Widget Modifier</label>
+                    <select class="form-select" t-model="state.selectedWidget">
+                        <option value="">None (Standard Input)</option>
+                        <option value="many2many_tags">Many2Many Tags</option>
+                        <option value="boolean_toggle">Boolean Toggle Switch</option>
+                        <option value="monetary">Monetary Currency Format</option>
+                        <option value="image">Image Field Frame</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary w-100 mb-4" t-on-click="addField">
+                    <i class="fa fa-plus me-1"/> Inject Element to Canvas
+                </button>
+
+                <h5>Active Canvas Blueprint Stack</h5>
+                <ul class="list-group mt-2">
+                    <t t-foreach="state.fields" t-as="f" t-key="f.name">
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-white shadow-sm mb-1 rounded">
+                            <span><strong><t t-esc="f.string"/></strong> <small class="text-muted">(<t t-esc="f.name"/>)</small></span>
+                            <span t-if="f.widget" class="badge bg-info text-dark font-monospace"><t t-esc="f.widget"/></span>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+
+            <div class="col-8 p-4 d-flex flex-column h-100 bg-dark text-light">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 border-secondary">
+                    <h4 class="text-success font-monospace m-0">&lt; forged_architecture_output &gt;</h4>
+                    <span class="badge bg-success text-dark uppercase fw-bold">Odoo 19 Compliant</span>
+                </div>
+                <textarea class="form-control flex-grow-1 font-monospace bg-black text-success border-0 p-3 mt-3 shadow-lg" 
+                          readonly="readonly" 
+                          style="white-space: pre; font-size: 14px; min-height: 65vh; resize: none; tab-size: 4;" 
+                          t-esc="state.generatedXML"/>
+            </div>
+        </div>
+    </t>
+</templates>
